@@ -31,7 +31,11 @@ router.get("/",(req,res) => {
     
     let eventi = [...rc.events];
     let allEvents = eventi;
-    res.status(200).json(allEvents);
+    res.status(200).json(allEvents.sort((a,b) => {
+        var dateA = new Date(a.data);
+        var dateB = new Date(b.data);
+        return dateA.getDate() - dateB.getDate();
+    }));
 
     
 });
@@ -61,7 +65,11 @@ router.get("/today",(req,res) => {
     });
      
     
-    res.status(200).json(eventi);
+    res.status(200).json(eventi.sort((a,b) => {
+        var dateA = new Date(a.data);
+        var dateB = new Date(b.data);
+        return dateA.getDate() - dateB.getDate();
+    }));
      
 
     
@@ -89,12 +97,41 @@ router.get("/today/:date",(req,res) => {
     } 
         
     });
-  
-    
      
-    res.status(200).json(eventi);
+    res.status(200).json(eventi.sort((a,b) => {
+        var dateA = new Date(a.data);
+        var dateB = new Date(b.data);
+        return dateA.getDate() - dateB.getDate();
+    }));
     
+});
 
+router.get("/month/:date",(req,res) => {
+    
+    const {date} = req.params;
+    console.log("date:"+date) ;
+
+    let eventi = [...rc.events];
+   
+    var todayDT = new Date(date);
+    var mese = todayDT.getMonth()+1;
+    
+    eventi = eventi.filter((evento) => {
+    
+    var dateDT = new Date(evento.data);
+    var evento_mese     = dateDT.getMonth()+1;
+    if(evento_mese == mese)
+    {
+        return evento.data;
+    } 
+        
+    });
+     
+    res.status(200).json(eventi.sort((a,b) => {
+        var dateA = new Date(a.data);
+        var dateB = new Date(b.data);
+        return dateA.getDate() - dateB.getDate();
+    }));
     
 });
 
