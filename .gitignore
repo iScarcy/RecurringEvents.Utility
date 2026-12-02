@@ -1,5 +1,5 @@
 /node_modules
-RecurringEventSource.js
+EventSource.js
 appsettings.json
 appsettings.Development.json
 .DS_Store
