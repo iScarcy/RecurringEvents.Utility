@@ -1,9 +1,16 @@
+ 
+
 const express = require('express');
 const rc = require('./RecurringEvents');
+
 const eventsRouter = require('./routes/eventi');
  
-const fs = require("fs");
 const cors = require('cors');
+
+const { startEventiConsumer } =
+    require('./consumers/eventi.consumer');
+ 
+startEventiConsumer();
 
 var app = express();
 

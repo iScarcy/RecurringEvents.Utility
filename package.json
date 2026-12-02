@@ -8,6 +8,7 @@
     "nodemon": "^3.0.3"
   },
   "dependencies": {
+    "amqplib": "^2.4.3",
     "request": "^2.88.2"
   }
 }
