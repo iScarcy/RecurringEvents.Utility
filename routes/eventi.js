@@ -3,45 +3,20 @@ const express = require("express")
 const router  = express.Router()
 
 const rc = require('../RecurringEvents');
-const { isDate } = require("util/types");
-
-class RecurringEvent {
-    
-    constructor(type, data,description) {
-      
-          switch(type){
-              case 0: this.type = "Compleanno";
-                      break;
-              case 1: this.type = "Onomastico";
-                      break;
-              case 2: this.type = "Anniversario";
-                      break;
-          }
-
-          this.data = data.substring(0, 10);
-          this.description = description;
-      
-    }
-
-    
-  }
 
 router.get("/",(req,res) => {
-    
     
     let eventi = [...rc.events];
     let allEvents = eventi;
     res.status(200).json(allEvents.sort((a,b) => {
-        var dateA = new Date(a.data);
-        var dateB = new Date(b.data);
+        var dateA = new Date(a.dateEvent);
+        var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
     }));
-
     
 });
 
 router.get("/today",(req,res) => {
-    
     
     let eventi = [...rc.events];
     let allEvents = eventi;
@@ -50,11 +25,10 @@ router.get("/today",(req,res) => {
     var day = oggiDT.getDate();
     var search = false
     console.log(oggiDT)
-  
    
     eventi = eventi.filter((evento) => {
     
-    var dateDT = new Date(evento.data);
+    var dateDT = new Date(evento.dateEvent);
     var evento_mese     = dateDT.getMonth()+1;
     var evento_giorno = dateDT.getDate();
     if(evento_giorno == day && evento_mese == mese)
@@ -63,22 +37,19 @@ router.get("/today",(req,res) => {
     } 
         
     });
-     
     
     res.status(200).json(eventi.sort((a,b) => {
-        var dateA = new Date(a.data);
-        var dateB = new Date(b.data);
+        var dateA = new Date(a.dateEvent);
+        var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
     }));
-     
-
     
 });
 
 router.get("/today/:date",(req,res) => {
     
     const {date} = req.params;
-    console.log("date:"+date) ;
+    
 
     let eventi = [...rc.events];
    
@@ -88,19 +59,21 @@ router.get("/today/:date",(req,res) => {
     
     eventi = eventi.filter((evento) => {
     
-    var dateDT = new Date(evento.data);
-    var evento_mese     = dateDT.getMonth()+1;
-    var evento_giorno = dateDT.getDate();
-    if(evento_giorno == day && evento_mese == mese)
-    {
-        return evento.data;
-    } 
+        var dateDT = new Date(evento.dateEvent);
+        
+        var evento_mese     = dateDT.getMonth()+1;
+        var evento_giorno = dateDT.getDate();
+        if(evento_giorno == day && evento_mese == mese)
+        {
+            
+            return evento.dateEvent;
+        } 
         
     });
      
     res.status(200).json(eventi.sort((a,b) => {
-        var dateA = new Date(a.data);
-        var dateB = new Date(b.data);
+        var dateA = new Date(a.dateEvent);
+        var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
     }));
     
@@ -118,18 +91,18 @@ router.get("/month/:date",(req,res) => {
     
     eventi = eventi.filter((evento) => {
     
-    var dateDT = new Date(evento.data);
+    var dateDT = new Date(evento.dateEvent);
     var evento_mese     = dateDT.getMonth()+1;
     if(evento_mese == mese)
     {
-        return evento.data;
+        return evento.dateEvent;
     } 
         
     });
      
     res.status(200).json(eventi.sort((a,b) => {
-        var dateA = new Date(a.data);
-        var dateB = new Date(b.data);
+        var dateA = new Date(a.dateEvent);
+        var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
     }));
     
@@ -140,7 +113,7 @@ router.get("/fetch",(req,res) => {
     var fs = require('fs');
 
     request ({
-        url: 'http://192.168.1.83:5071/api/event/all',
+        url: 'http://192.168.1.83:5071/api/event/',
         json: true
     }, (error, response, body) => {
         if(!error && response.statusCode === 200){
@@ -162,41 +135,5 @@ router.get("/fetch",(req,res) => {
 });
 
 
-
-router.get("/:persona", (req, res) => {
-    const {persona} = req.params;
-   
-    let eventi = [...rc.events];
-    eventi = eventi.filter((evento) => {
-        return evento.description.trim().toLocaleLowerCase() == persona.toLocaleLowerCase();
-    });
-
-    res.status(200).json(eventi);
-});
-
-
-router.post("/",(req, res) => {
-    const evento = req.body;
-    rc.events.push(evento);
-    res.status(200).json(rc.events);
-});
-
-router.put("/:tipo/:persona",(req,res) => {
-    
-    const {tipo} = req.params;
-    const {persona} = req.params;
-       
-    const dati = req.body;
-    
-    let eventi = [...rc.events];
-    eventi = eventi.filter((evento) => {
-        if(evento.type.toLowerCase() == tipo.toLowerCase() && evento.description.toLowerCase() == persona.toLowerCase()){
-          evento.data = dati.data;
-          return evento;
-        }
-    });
-     
-   res.status(200).json(eventi);
-});
 
 module.exports = router
