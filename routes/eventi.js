@@ -3,6 +3,12 @@ const express = require("express")
 const router  = express.Router()
 
 const rc = require('../RecurringEvents');
+const formatDate = require('../formatDate');
+
+const formatEventDate = (event) => ({
+    ...event,
+    dateEvent: formatDate(event.dateEvent)
+});
 
 router.get("/",(req,res) => {
     
@@ -12,7 +18,7 @@ router.get("/",(req,res) => {
         var dateA = new Date(a.dateEvent);
         var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
-    }));
+    }).map(formatEventDate));
     
 });
 
@@ -42,7 +48,7 @@ router.get("/today",(req,res) => {
         var dateA = new Date(a.dateEvent);
         var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
-    }));
+    }).map(formatEventDate));
     
 });
 
@@ -75,7 +81,7 @@ router.get("/today/:date",(req,res) => {
         var dateA = new Date(a.dateEvent);
         var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
-    }));
+    }).map(formatEventDate));
     
 });
 
@@ -104,7 +110,7 @@ router.get("/month/:date",(req,res) => {
         var dateA = new Date(a.dateEvent);
         var dateB = new Date(b.dateEvent);
         return dateA.getDate() - dateB.getDate();
-    }));
+    }).map(formatEventDate));
     
 });
 
