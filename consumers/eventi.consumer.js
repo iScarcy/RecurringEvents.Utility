@@ -15,7 +15,7 @@ async function startEventiConsumer() {
     const channel = await connection.createChannel();
 
     await channel.assertExchange(
-        'eventi.exchange',
+        rabbit.exchangeEventi,
         'direct',
         { durable: true }
     );
