@@ -1,4 +1,4 @@
-const config = require('./appsettings.json');
+const config = require('../appsettings.json');
 
 module.exports = {
     rabbit: config.RabbitSettings

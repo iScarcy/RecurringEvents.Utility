@@ -1,7 +1,7 @@
  
 
 const express = require('express');
-const rc = require('./RecurringEvents');
+const rc = require('./config/RecurringEvents');
 
 const eventsRouter = require('./routes/eventi');
  

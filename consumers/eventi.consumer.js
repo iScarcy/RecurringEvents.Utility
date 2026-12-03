@@ -1,5 +1,7 @@
 const amqp = require('amqplib');
-const { rabbit } = require('../config');
+const { rabbit } = require('../config/config');
+const fs = require('fs').promises;
+const path = require('path');
 
 async function startEventiConsumer() {
     
@@ -41,9 +43,16 @@ async function startEventiConsumer() {
             );
 
             console.log('Eventi ricevuti:', payload);
-
+           // var message = JSON.parse(payload);
             // Invoca il servizio applicativo
            // await aggiornaEventi(payload.events);
+
+            const jsonArray = payload.events;
+            await fs.writeFile(
+                path.join(__dirname, '..', 'EventSource.json'),
+                JSON.stringify(jsonArray, null, 2),
+                'utf8'
+            );
 
             // Conferma la ricezione
             channel.ack(message);

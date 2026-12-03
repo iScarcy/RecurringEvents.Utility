@@ -2,8 +2,8 @@ const express = require("express")
  
 const router  = express.Router()
 
-const rc = require('../RecurringEvents');
-const formatDate = require('../formatDate');
+const rc = require('../config/RecurringEvents');
+const formatDate = require('../functions/formatDate');
 
 const formatEventDate = (event) => ({
     ...event,
@@ -114,6 +114,7 @@ router.get("/month/:date",(req,res) => {
     
 });
 
+/*
 router.get("/fetch",(req,res) => {
     var request = require ('request')
     var fs = require('fs');
@@ -140,6 +141,6 @@ router.get("/fetch",(req,res) => {
         })
 });
 
-
+*/
 
 module.exports = router
